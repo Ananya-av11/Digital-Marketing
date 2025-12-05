@@ -1,0 +1,154 @@
+{% extends 'index.html' %}
+{% block content %}
+{% load static %}
+
+<center>
+  {% if messages %}
+  <div class="alert alert-info alert-dismissible" style="width: 50%; margin-bottom: 15px; font-weight: bold;">
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+      {% for message in messages %}
+          {{ message }} 
+      {% endfor %}
+  </div>
+  {% endif %}
+</center>
+
+<div class="container mt-5 mb-5 d-flex justify-content-center">
+
+    <div class="row shadow-lg rounded overflow-hidden" style="max-width: 900px; width: 100%;">
+        
+        <div class="col-md-4 d-flex flex-column align-items-center justify-content-center text-white p-5 text-center" style="background-image: url('{% static "images/l.jpg" %}'); background-repeat: no-repeat; background-size: cover; position: relative">
+            <div style="background-color: rgba(0, 0, 0, 0.6); position: absolute; top: 0; bottom: 0; left: 0; right: 0;"></div>
+            <div style="z-index: 1;">
+                <h2 class="mb-3">Create Your Account</h2>
+                <p>Create an account and explore amazing features. Stay connected and manage your profile with ease.</p>
+            </div>
+        </div>
+        
+        
+        <div class="col-md-8 p-5 bg-white">
+            <h2 class="text-center mb-4">Registration</h2>
+            <form action="{% url 'register_fun' %}" method="POST" enctype="multipart/form-data" id="regForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="role">Register As</label>
+                    <select name="role" id="role" class="form-control" required>
+                        <option value="">Register As</option>
+                        <option value="2">Client</option>
+                        <option value="3">Team Lead</option>
+                        <option value="4">Executive</option>
+                    </select>
+                    <div class="error text-danger" id="errorrole"></div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                      <label for="">First Name</label>
+                        <input type="text" placeholder="First Name" name="fname" id="fname" class="form-control">
+                        <div class="error text-danger" id="errorfname"></div>
+                    </div>
+                    <div class="col">
+                      <label for="">Last Name</label>
+                        <input type="text" placeholder="Last Name" name="lname" id="lname" class="form-control">
+                        <div class="error text-danger" id="errorlname"></div>
+                    </div>
+                  </div><br>
+                  <div class="form-group">
+                    <Label>Username</Label>
+                    <input type="text" class="form-control" placeholder="Username" name="username" id="username">
+                    <div class="error text-danger" id="erroruname"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="">Address</label>
+                    <input type="text" class="form-control" placeholder="Address" name="address" id="address">
+                    <div class="error text-danger" id="erroraddress"></div>
+
+                  </div>
+                  <div class="form-group">
+                    <label for="">Phone Number</label>
+                    <input type="number" class="form-control" placeholder="Phone Number" name="phn" title="Please enter a valid 10 digit number" pattern="[0-9]{10}" id="phone">
+                    <div class="error text-danger" id="errorphone"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="">Email</label>
+                    <input type="text" class="form-control" placeholder="Email" name="email" id="email">
+                    <div class="error text-danger" id="erroremail"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="">Age</label>
+                    <input type="number" class="form-control" placeholder="Age" name="age" id="age">
+                    <div class="error text-danger" id="errorage"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="">Photo</label>
+                    <input type="file" class="form-control" placeholder="Photo" name="img" id="img">
+                    <div class="error text-danger" id="errorimg"></div>
+                  </div>
+                  <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- form Validation -->
+<script>
+  document.addEventListener("DOMContentLoaded",function(){
+    const form=document.getElementById("regForm");
+
+    function validateField(fieldId,errorId,ValidationFunc){
+      const field=document.getElementById(fieldId);
+      const errorDiv=document.getElementById(errorId);
+
+      field.addEventListener("input",function(){
+        const errorMessage=ValidationFunc(field.value.trim());
+        errorDiv.innerHTML=errorMessage?errorMessage:"";
+      });
+    }
+    validateField("fname","errorfname",value=>value===""?"First name cannot be empty":"");
+    validateField("lname","errorlname",value=>value===""?"Last name cannot be empty":"");
+    validateField("username","erroruname",value=>value.length < 3?"Username must be at least 3 characters long":"");
+    validateField("address","erroraddress",value=>value===""?"Address cannot be empty":"");
+    validateField("phone","errorphone",value=>!/^\d{10}$/.test(value)?"Phone number must be 10 digits long":"");
+    validateField("email","erroremail",value=>!/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/.test(value)?"Invalid email format. eg., example@mail.com":"");
+    validateField("age","errorage",value=>value===""?"Age cannot be empty":"");
+    validateField("img","errorimg",value=>value===""?"Please upload a profile picture":"");
+    validateField("role", "errorrole", value => value === "" ? "Please select a role" : "");
+
+
+    function checkExists(fieldId,errorId,checkType){
+      const field=document.getElementById(fieldId);
+      const errorDiv=document.getElementById(errorId);
+
+      field.addEventListener("blur",function(){
+        const value=field.value.trim();
+        if(value !== ""){
+          fetch(`/check_user_exists/?${checkType}=${value}`)
+           .then(response => response.json())
+           .then(data=>{
+            // console.log("Checking:", checkType, value, "→ Exists?", data.exists);
+            if (data.exists){
+              errorDiv.innerHTML=`${checkType.charAt(0).toUpperCase() + checkType.slice(1)} already exists`;
+            }else{
+              errorDiv.innerHTML="";
+            }
+          })
+          .catch(error=>console.error("Error:",error));
+        }
+      });
+    }
+    checkExists("email","erroremail","email");
+    checkExists("phone","errorphone","phn");
+    checkExists("username","erroruname","uname");
+
+    form.addEventListener("submit",function(event){
+      let isValid=true;
+      document.querySelectorAll(".error").forEach(errorDiv=>{
+        if(errorDiv.innerHTML!="") isValid=false;
+      });
+      if (!isValid)event.preventDefault();
+    });
+  });
+</script>
+
+{% endblock %}

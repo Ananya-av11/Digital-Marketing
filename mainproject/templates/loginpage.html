@@ -1,0 +1,75 @@
+{% extends 'index.html' %}
+{% block content %}
+{% load static %}
+
+<center>
+    {% if messages %}
+    <div class="alert alert-info alert-dismissible" style="width: 50%; margin-bottom: 15px; font-weight: bold;">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {% for message in messages %}
+            {{ message }} 
+        {% endfor %}
+    </div>
+    {% endif %}
+</center>
+
+<div class="container mt-5 mb-5 d-flex justify-content-center">
+    <div class="row shadow-lg rounded overflow-hidden" style="max-width: 800px; width: 100%;">
+        <!-- Welcome Section -->
+        <div class="col-md-4 d-flex flex-column align-items-center justify-content-center text-white p-5 text-center"
+                style="background-image: url('{% static "images/l.jpg" %}'); background-repeat: no-repeat; background-size: cover;">
+            <div style="background-color: rgba(0, 0, 0, 0.6); position: absolute; top: 0; bottom: 0; left: 0; right: 0;"></div>
+            <div style="z-index: 1;">
+                <h2 class="mb-3">Welcome Back</h2>
+                <p>Please log in using your username and password to stay connected with us.</p>
+            </div>
+        </div>
+        
+        <!-- Login Form Section -->
+        <div class="col-md-8 p-5 bg-white">
+            <h2 class="text-center mb-4">Login</h2>
+            <form action="{% url 'login_fun' %}" method="POST" enctype="multipart/form-data" id="loginForm">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="">Username</label>
+                    <input type="text" class="form-control p-3" placeholder="Username" name="uname" id="uname" required>
+                    <div class="error text-danger" id="erroruname"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="">Password</label>
+                    <input type="password" class="form-control p-3" placeholder="Password" name="password" id="password" required>
+                    <div class="error text-danger" id="errorpassword"></div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- form validation -->
+<script>
+    document.addEventListener("DOMContentLoaded",function(){
+        const form=document.getElementById("loginForm");
+
+        function validateField(fieldId,errorId,validationFunc){
+            const field=document.getElementById(fieldId);
+            const errorDiv=document.getElementById(errorId);
+            field.addEventListener("input",function(){
+                const errorMessage=validationFunc(field.value.trim());
+                errorDiv.innerHTML=errorMessage?errorMessage:"";
+            });
+        }
+        validateField("uname", "erroruname", value => value==="" ? "Username cannot be empty" : "");
+        validateField("password", "errorpassword", value => value===""? "Password cannot be empty" : "");
+        form.addEventListener("submit",function(event){
+            let isValid=true;
+            document.querySelectorAll(".error").forEach(errorDiv=>{
+                if(errorDiv.innerHTML!=="")isValid=false;
+            });
+            if (!isValid) event.preventDefault();
+        });
+    });
+</script>
+{% endblock %}

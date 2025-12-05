@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        html{
+            height: 100%;   
+        }
+        body{
+            
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .footersection{
+            background-color: black;
+            color: white;
+            margin-top: auto;
+            
+
+        }
+        .footersection h1{
+            font-size: 15px;
+            margin: 20px 0;
+        }
+        .footersection p{
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px){
+            img{
+                max-width: 100%;
+
+            }
+        }
+
+    </style>
+    {% load static %}
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar bg-dark navbar-dark navbar-expand-sm">
+        <a href="" class="navbar-brand">
+            <!-- <img src="" alt="" width="50" height="50"> -->
+            DM</a>
+        <button class="navbar-toggler" data-toggle="collapse" data-target="#div1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="div1">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a href="/" class="nav-link">Home</a>
+                </li>
+                
+                <li class="nav-item active">
+                    <a href="{% url 'loginpage' %}" class="nav-link">Login</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="{% url 'register' %}" class="nav-link">Register</a>
+                </li>
+                
+                
+            </ul>
+        </div>
+    </nav>
+
+{% block content %}
+
+<div class="container-fluid d-flex flex-column justify-content-center align-items-center text-white text-center" 
+        style="background-image: url('https://nekss.com/wp-content/uploads/2021/08/how-to-start-and-run-a-digital-marketing-agency-business-in-2019.jpg');
+         background-size: 100% 100%; background-position: center; height: 70vh; display: flex; position: relative; min-height: 500px;">
+        <div style="background-color: rgba(0, 0, 0, 0.5); position: absolute; top: 0; bottom: 0; left: 0; right: 0;"></div>
+        <div style="z-index: 1;">
+            <h1><b>Grow Your Business Online</b></h1>
+            <p><b>We help your brand grow with smart digital strategies</b></p>
+            <a href="" class="btn btn-warning btn-lg">Get Started <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+
+<!-- services -->
+    <div class="container-fluid py-5">
+        <div class="text-center">
+            <h1 style="font-size: 35px;">Our Services</h1>
+            <p>We do simple, usefull and beautiful solutions</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-3 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <img src="https://neilpatel.com/wp-content/uploads/2021/09/seo-for-developers.png" class="card-img-top" alt="Fitness Band" width="200px" height="200px">
+                  <div class="card-body">
+                    <h5 class="card-title text-center">SEO</h5>
+                    <!-- <p class="card-text">Perfect for daily health tracking with 24/7 heart monitoring.</p> -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZWa3axtuzmTeoDa6a1TELz9xoT6uozsXaqtnw60i2SCV8pWu3IDlnlS9d0JPecXTh2_E&usqp=CAU" class="card-img-top" alt="Fitness Band" width="200px" height="200px">
+                  <div class="card-body">
+                    <h5 class="card-title text-center">Digital Advertising</h5>
+                    <!-- <p class="card-text">Perfect for daily health tracking with 24/7 heart monitoring.</p> -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202203/glenn-carstens-peters-npxXWgQ3_1_1200x768.jpeg?size=690:388" class="card-img-top" alt="Fitness Band" width="200px" height="200px">
+                  <div class="card-body">
+                    <h5 class="card-title text-center">Content writing</h5>
+                    <!-- <p class="card-text">Perfect for daily health tracking with 24/7 heart monitoring.</p> -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn9SZSb0FQ2kQyJrbuk27f3TXaigEPSPan5w&s" class="card-img-top" alt="Fitness Band" width="200px" height="200px">
+                  <div class="card-body">
+                    <h5 class="card-title text-center">Pay Per Click</h5>
+                    <!-- <p class="card-text">Perfect for daily health tracking with 24/7 heart monitoring.</p> -->
+                  </div>
+                </div>
+              </div>
+        </div>
+    </div>
+
+    
+
+    <div class="jumbotron text-center mb-0" style="background-color: rgb(248, 241, 232);">
+        <h2>Ready to elevate your brand's growth?</h2>
+        <!-- <p>Get started with our user-friendly HRMS system today!</p> -->
+        <a href="" class="btn btn-warning btn-lg">Schedule a Meeting Now</a>
+    </div>
+
+    <!-- Case Studies -->
+
+    <div class="container-fluid py-5">
+        <div class="text-center">
+            <h1 style="font-size: 35px;">We  Walk The Talk With Our Case Studies</h1>
+            <p>Our featured work done over the years across industries</p>
+        </div>
+        <div class="row justify-content-center">
+              <div class="col-md-4 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <div class="card-body text-center">
+                    <h5 class="card-title text-center">We've Generated Over</h5>
+                    <p class="card-text text-warning" style="font-size: 28px; color: rgb(255, 166, 2);"><i class="fa-solid fa-dollar-sign"></i> 2.4 Billion</p>
+                    <p class="card-text">in Client Revenue</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <div class="card-body text-center">
+                    <h5 class="card-title text-center">We've Generated</h5>
+                    <p class="card-text text-warning" style="font-size: 28px; color: rgb(255, 166, 2);"><i class="fa-solid fa-chart-line"></i> 80 Thousand</p>
+                    <p class="card-text">Leads For Our Clients</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mt-3">
+                <div class="card h-100 shadow rounded-4">
+                  <div class="card-body text-center">
+                    <h5 class="card-title text-center">We've Designed Over</h5>
+                    <p class="card-text" style="font-size: 28px; color: rgb(255, 166, 2);"><i class="fa-solid fa-palette"></i> 1,200</p>
+                    <p class="card-text">Business Websites</p>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </div>
+
+
+    <!-- why choose us -->
+    <div class="container-fluid mt-3">
+        <div class="mt-5">
+            <h2 class="text-center fw-bold" style="font-size: 35px;">Why Choose Us</h2>
+        </div>
+        <div class="row g-4 justify-content-center mt-3">
+            <div class="col-md-6">
+                <img src="https://thebubbleco.com.au/wp-content/uploads/2021/02/About-Us-Page-1.jpg" alt="" width="100%" style="max-height: 300px;">
+            </div>
+            
+            <div class="col-md-6">
+                <div class="p-3">
+                <ul class="list-unstyled fs-5 lh-lg">
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Proven Track Record of Success</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Result-Driven Approach</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Comprehensive Service Offerings</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Expert Team of Professionals</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Customized strategies for Every Client</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Focus on Innovation and Trenda</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Productive and Agile Approach</li>
+                    <li style="font-size: 20px;"><i class="fa-solid fa-circle-check text-warning me-2"></i> Transparent Reporting and Communication</li>
+                </ul>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+
+<!-- clients feedback -->
+<div class="container-fluid mt-3">
+    <div class="mt-5">
+        <h2 class="text-center fw-bold" style="font-size: 35px;">What Our Clients Say</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4 mt-3">
+            <div class="card h-100 shadow rounded-4 text-center p-3">
+                <img class="card-img-top rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" src="https://media.istockphoto.com/id/590052882/photo/doing-business-with-a-smile.jpg?s=612x612&w=0&k=20&c=7gtnZ3npZ4vlRc27JOSPtpWbLNrqmvZ2AC1ZAFk0LyM=" alt="">
+                <div class="card-body">
+                    <p class="card-text fst-italic">“DigitalBoost helped us rank on the first page of Google in just 3 months. Their SEO expertise and consistent updates made the process smooth and effective.”</p>
+                    <footer class="blockquote-footer mt-3">Emma joy, <i>Company ABC</i></footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-3">
+            <div class="card h-100 shadow rounded-4 text-center p-3">
+                <img class="card-img-top rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" src="https://media.istockphoto.com/id/843530282/photo/passion-put-this-smile-on-my-face.jpg?s=612x612&w=0&k=20&c=3_BYht0Z5fHO9Vo6zWRsfbXYWyxxPPEY9oE1EmdYg9Q=" alt="">
+                <div class="card-body">
+                    <p class="card-text fst-italic">“Their team ran successful social campaigns for our product launch. We saw an 80% boost in engagement and a significant increase in conversions.”</p>
+                    <footer class="blockquote-footer mt-3">Bella Sam, <i>Company PQR</i></footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-3">
+            <div class="card h-100 shadow rounded-4 text-center p-3">
+                <img class="card-img-top rounded-circle mx-auto mt-3" style="width: 150px; height: 150px; object-fit: cover;" src="https://www.shutterstock.com/image-photo/happy-african-american-young-businessman-600nw-1470743381.jpg" alt="">
+                <div class="card-body">
+                    <p class="card-text fst-italic">“We loved their creativity and commitment. Our PPC campaign performance improved and increased noticeably. Highly recommended!”</p>
+                    <footer class="blockquote-footer mt-3">David Smith, <i>Company XYZ</i></footer>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Contact -->
+<div class="container-fluid py-5">
+    <div class="text-center">
+        <h1 style="font-size: 35px;">Connect With Us</h1>
+        <p>We would love to responds to youur queries and help you succeed. Feel free to get in touch with us.</p>
+    </div>
+    <div class="container-fluid mt-5 border border-warning" style=" border-radius: 10px;" >
+        <div class="row">
+            <div class="col-md-8 p-3">
+                <h3 class="text-center m-3">Send Your Message</h3>
+                <form action="">
+                    <div class="form-group">
+                        <label for="" class="form-label text-left">Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="" class="form-label text-left">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="" class="form-label text-left">Message</label>
+                        <textarea name="" id="" rows="4" class="form-control">Your Message</textarea>
+                    </div>
+                    <div class="form-group">
+                        <button class="btn btn-warning">Send Message</button>
+                    </div>
+                </form>
+            </div>
+    
+            <div class="col-md-4 p-3" style="background-color: rgb(248, 241, 232);">
+                <h3 class="text-center m-3">Reach us</h3>
+                <p ><i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;&nbsp;    12345, ABC street, XYZ city, Country </p>
+                <p><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;&nbsp;    +123 4567 890 </p>
+                <p><i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;    abc@xyz.com </p>
+                <h3 class="text-center">Find us here</h3>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62708.832335271465!2d76.61270740409273!3d10.788164376351647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba86dfa087d31ad%3A0xf542d6eb7a870a56!2sPalakkad%2C%20Kerala!5e0!3m2!1sen!2sin!4v1742378168738!5m2!1sen!2sin" 
+                width="100%" height="200" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        </div>
+</div>
+
+
+
+
+    {% endblock %}
+    <footer class="footersection">
+    
+        <div class="container text-center">
+            <h1>&copy; 2025 All rights reserved.</h1>
+        </div>
+    </footer>
+</body>
+</html>

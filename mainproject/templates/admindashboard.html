@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        html,body{
+            height: 100%;
+            margin:0;
+        }
+        body{
+            display:flex;
+            flex-direction: column;
+        }
+
+        *{
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            text-decoration: none;
+            box-sizing: border-box; /* */
+        }
+        .sidebar{
+            position: fixed;
+            width: 250px;
+            height: 100%;
+            background: #042331;
+            top: 0;
+            left: 0;
+            z-index: 1000;   
+        }
+        .sidebar header{
+            font-size: 22px;
+            color: white;
+            line-height: 70px;
+            text-align: center;
+            background-color: #063146;
+            user-select: none;
+        }
+        .sidebar ul a{
+            display: block;
+            width: 100%;
+            line-height: 60px;
+            font-size: 20px;
+            color: white;
+            padding-left: 40px;
+            box-sizing: border-box;
+            border-bottom: 1px solid black;
+            text-decoration: none;
+        }
+        .sidebar ul a i{
+            margin-right: 10px;
+        }
+        .sidebar ul a:hover{
+            background: #0a5275;
+        }
+
+        #check{
+            display: none;
+        }
+        label #btn,label #cancel{
+            position: absolute;
+            background: #042331;
+            border-radius: 3px;
+            cursor: pointer;
+            z-index: 1100;
+            color: white;
+            padding: 10px 15px;
+            font-size: 18px;
+            top: 15px;
+            left: 15px;
+            display: none;
+        }
+        label #btn{
+            left: 5px;
+            top: 15px;
+            font-size: 25px;
+            color: white;
+            padding: 6px 12px;
+            transition: all .5s;
+        }
+        label #cancel{
+            
+            /* z-index: 1111; */
+            left: -195px;
+            top: 15px;
+            font-size: 25px;
+            color: white;
+            padding: 4px 9px;
+            
+        }
+        .navbar{
+            /* background: #063146; */
+            color: white;
+            top: 0;
+        }
+        section{
+            flex: 1;
+            min-height: 100vh;
+            
+            margin-left: 250px;
+            /* padding: 20px; */
+            display: flex;
+            flex-direction: column;
+            /* justify-content: space-between; */
+            justify-content: flex-start;
+
+        }
+
+        footer{
+            background-color: black;
+            color: white;
+            margin-top: auto;
+            
+
+        }
+        footer h1{
+            font-size: 15px;
+            margin: 20px 0;
+        }
+        footer p{
+            font-size: 12px;
+        }
+
+
+        @media (max-width: 767px) {
+            .sidebar {
+                left: -250px;
+            }
+
+            #check:checked ~ .sidebar {
+                left: 0;
+            }
+
+            #check:checked ~ section {
+                margin-left: 0;
+            }
+
+            label #btn {
+                display: block;
+            }
+
+            #check:checked ~ label #btn {
+                display: none;
+            }
+
+            #check:checked ~ label #cancel {
+                display: block;
+                left: 200px;
+            }
+
+            section {
+                margin-left: 0;
+            }
+    }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <input type="checkbox" id="check">
+
+    <label for="check">
+        <i class="fas fa-bars" id="btn"></i>
+        <i class="fas fa-times" id="cancel"></i>
+    </label>
+
+    <div class="sidebar">
+        <header class="text-white text-center">DM</header>
+        <ul>
+            <li><a href="{% url 'admindashboard' %}"><i class="fas fa-qrcode"></i> Dashboard</a></li>
+            <li><a href=""><i class="fa-solid fa-user-check"></i> Approval</a></li>
+            <li><a href=""><i class="fas fa-users"></i> Clients</a></li>
+            <li><a href=""><i class="fas fa-users"></i> Team Lead</a></li>
+            <li><a href=""><i class="fas fa-users"></i> Executives </a></li>
+            <li><a href="{% url 'logoutfun' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+
+        </ul>
+    </div>
+
+    <section>
+        <!-- navbar -->
+        <nav class="navbar navbar-expand-sm bg-white">
+                <ul class="navbar-nav ml-auto">                    
+                    <li class="nav-item active">
+                        <a href="" class="nav-link" style="font-size: 18px;">Admin Dashboard <i class="fa-solid fa-circle-user"></i></a>
+                    </li>
+                    
+                    
+                    
+                </ul>
+            </div>
+        </nav>
+{% block content %}
+
+<center>
+    {% if messages %}
+    <div class="alert alert-info alert-dismissible" style="width: 50%; margin-bottom: 15px; font-weight: bold;">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {% for message in messages %}
+            {{ message }} 
+        {% endfor %}
+    </div>
+    {% endif %}
+</center>
+
+<div class="container align-items-center justify-content-center mt-3">
+    
+    <h2 class="text-center">Team Lead - Approve / Disapprove</h2>
+    <div class="table-responsive shadow rounded bg-white p-3">
+        <table class="table able-bordered table-hover text-center">
+            <tr class="bg-dark text-light text-center">
+                <th>Image</th>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Age</th>
+                <th>Action</th>
+            </tr>
+            {% for i in tl %}
+
+            <tr class="text-center">
+                <td><img src="{{i.image.url}}" alt="User Image" width="75" height="75"></td>
+                <td>{{i.user.first_name}} {{i.user.last_name}}</td>
+                <td>{{i.user.username}}</td>
+                <td>{{i.user.email}}</td>
+                <td>{{i.phone}}</td>
+                <td>{{i.address}}</td>
+                <td>{{i.age}}</td>
+                <td>
+                    {% if i.status == 0 %}
+                    <a href="{% url 'admin_approve' i.id %}" class="btn btn-info">Approve</a>
+                    <a href="{% url 'admin_disapprove' i.id %}" class="btn btn-danger">Disapprove</a>
+                    {% endif %}
+                    {% if i.status == 1 %}
+                    <button type="button" class="btn btn-info" disabled>Approved</button>
+                    {% endif %}
+                    {% if i.status == 2 %}
+                    <button type="button" class="btn btn-danger" disabled>Disapproved</button>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+<footer>
+    
+    <div class="container text-center">
+        <h1>&copy; 2025 All rights reserved.</h1>
+    </div>
+</footer>
+
+    </section>
+</body>
+</html>
